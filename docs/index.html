@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Freestyle Battle — мод для Slime Rancher 2</title>
+  <meta name="description" content="Рэп-баттлы со слаймами в Slime Rancher 2: 100 битов, 33 вида слаймов, офлайн-распознавание голоса Vosk и опциональный ИИ-судья.">
+  <meta name="theme-color" content="#19142f">
+  <meta property="og:title" content="Freestyle Battle • Slime Rancher 2">
+  <meta property="og:description" content="Слаймы больше не сдаются без боя — перечитай их под бит или получи разгром.">
+  <meta property="og:image" content="https://slitvin12.github.io/FreestyleBattle-SR2/media/share.png">
+  <meta property="og:image:alt" content="Freestyle Battle — поющие слаймы в Slime Rancher 2">
+  <meta property="og:url" content="https://slitvin12.github.io/FreestyleBattle-SR2/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://slitvin12.github.io/FreestyleBattle-SR2/">
+  <link rel="icon" href="media/favicon.png" type="image/png">
+  <link rel="preload" href="media/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/banner.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Zm0 13.5A2.5 2.5 0 0 1 6.5 16.5H20"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M4 7h16M7 7l-3 7h6L7 7Zm10 0-3 7h6l-3-7ZM8 21h8"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.42c.57.11.78-.25.78-.55v-2.16c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.69.08-.69 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a11.15 11.15 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.24 5.68.41.36.78 1.06.78 2.13v3.17c0 .31.2.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0Q18 14 32 16Q18 18 16 32Q14 18 0 16Q14 14 16 0"/></symbol>
+</svg>
+
+<a class="skip" href="#battle" data-en="Skip to battle showcase">К обзору баттла</a>
+
+<header>
+  <a class="author" href="https://github.com/slitvin12"><img src="media/favicon.png" width="42" height="42" alt="">slitvin12</a>
+  <nav aria-label="Разделы" data-label="Navigation">
+    <a data-en="Battle" href="#battle">Баттл</a>
+    <a data-en="Judges" href="#judges">Судьи</a>
+    <a data-en="Install" href="#install">Установка</a>
+  </nav>
+  <div class="tools">
+    <a href="?lang=en" id="language" lang="en" aria-label="English">EN</a>
+    <a href="https://github.com/slitvin12/FreestyleBattle-SR2" aria-label="GitHub" class="repo"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+    <button type="button" class="menu" aria-label="Меню" data-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="stage-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <h1 class="sr-only">Freestyle Battle — Slime Rancher 2</h1>
+    <div class="banner-card">
+      <img src="media/banner.webp" width="1600" height="720" fetchpriority="high" alt="Freestyle Battle v1.0.0 — мод для Slime Rancher 2" data-alt-en="Freestyle Battle v1.0.0 — a mod for Slime Rancher 2">
+    </div>
+    <p class="hero-lead" data-en="Slimes no longer surrender without a fight — out-rap them on beat or take the hit.">Слаймы больше не сдаются без боя — перечитай их под бит или получи разгром.</p>
+    <div class="actions">
+      <a href="https://github.com/slitvin12/FreestyleBattle-SR2/releases/latest" class="btn download"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download v1.0.0">Скачать v1.0.0</span></a>
+      <a href="https://github.com/slitvin12/FreestyleBattle-SR2/blob/main/docs/MANUAL.md" class="btn manual"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Manual">Руководство</span></a>
+    </div>
+    <div class="subline"><span data-en="Free mod for Slime Rancher 2">Бесплатный мод для Slime Rancher 2</span> <b>•</b> <span>Windows</span> <b>•</b> <span>RU / EN</span></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C180 80 402 5 654 34S1025 94 1440 11V78H0Z"/></svg>
+  <a href="#battle" aria-label="К обзору баттла" data-label="Explore the battle showcase" class="down"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
+</section>
+
+<section id="battle" class="cream">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg> <span data-en="In-game screenshots">Живые кадры из игры</span> <svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></div>
+    <h2 data-en="How a battle plays">Как проходит баттл</h2>
+    <div class="tab-bar" role="tablist" aria-label="Этапы баттла" data-label="Battle stages">
+      <button type="button" role="tab" id="tab-mob" data-shot="mob" aria-selected="true" tabindex="0" aria-controls="stage-panel" data-en="Slime's turn">Ход слайма</button>
+      <button type="button" role="tab" id="tab-player" data-shot="player" aria-selected="false" tabindex="-1" aria-controls="stage-panel" data-en="Your turn">Твой ход</button>
+      <button type="button" role="tab" id="tab-result" data-shot="result" aria-selected="false" tabindex="-1" aria-controls="stage-panel" data-en="−273° Finale">−273° Финал</button>
+      <button type="button" role="tab" id="tab-settings" data-shot="settings" aria-selected="false" tabindex="-1" aria-controls="stage-panel" data-en="Settings F8">Настройки F8</button>
+      <button type="button" role="tab" id="tab-tablet" data-shot="tablet" aria-selected="false" tabindex="-1" aria-controls="stage-panel" data-en="Tablet J">Планшет J</button>
+    </div>
+
+    <div id="stage-panel" role="tabpanel" aria-labelledby="tab-mob" tabindex="0">
+      <div class="shot-wrap">
+        <a href="media/battle-mob.webp" id="shot-link" class="shot-frame" data-zoom aria-label="Увеличить скриншот" data-label="Zoom screenshot">
+          <img id="shot-img" src="media/battle-mob.webp" width="1600" height="900" alt="Ход слайма в баттле Freestyle Battle">
+          <span class="zoom-badge" aria-hidden="true"><svg class="ico"><use href="#i-zoom"/></svg></span>
+        </a>
+      </div>
+      <div class="entry" aria-live="polite">
+        <h3 id="shot-title">Ход слайма</h3>
+        <p id="shot-desc">Попытка всосать дикого слайма ставит сцену: заставка VS, отсчёт 3–2–1 и куплет соперника в пятистрочном караоке с переводом со слаймового. Поверх бита слайм нарезает собственный голос и кидает короткие фразочки в облаке.</p>
+        <div class="note-pill"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg><span id="shot-note">Поддерживаются все 33 вида слаймов SR2, ларго, дикие ларго, Тарр и Гордо.</span></div>
+      </div>
+    </div>
+    <noscript><p class="extra"><a href="https://github.com/slitvin12/FreestyleBattle-SR2/blob/main/docs/MANUAL.md">Все скриншоты и механики описаны в руководстве.</a></p></noscript>
+  </div>
+</section>
+
+<section id="judges">
+  <svg class="wave wave-top" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C180 80 402 5 654 34S1025 94 1440 11V78H0Z"/></svg>
+  <div class="wrap judges-wrap">
+    <div class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg> <span data-en="Mechanics and judges">Механики и судьи</span> <svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></div>
+    <h2 data-en="Vacpack, voice and judges">Вакпак, голос и судьи</h2>
+
+    <div class="cards">
+      <article class="card accent-pink">
+        <div class="card-head">
+          <span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+          <h3 data-en="Vacpack & outcomes">Перехват вакпака и итоги</h3>
+        </div>
+        <p data-en="Trying to vac any undefeated wild slime, largo, Tarr, or Gordo blocks suction and opens a battle. Hostile Tarr and Feral attacks cancel damage to challenge you instead, or press B to start manually.">Попытка всосать дикого слайма, ларго, Тарра или Гордо блокирует захват и начинает баттл. Атаки Тарра и диких ларго тоже переводят урон в вызов, а клавиша B запускает баттл вручную.</p>
+        <p class="card-sub" data-en="Victory unlocks suction, calms feral largos, destroys Tarrs, and bursts Gordos. Defeat a species enough times and every slime of that kind fears you and surrenders. Losing deals HP damage and lowers Loyalty.">Победа открывает захват, успокаивает диких ларго, уничтожает Тарра и лопает Гордо. После серии побед вид начинает бояться и сдаётся сам; поражение бьёт по здоровью и снижает репутацию.</p>
+      </article>
+
+      <article class="card accent-mint">
+        <div class="card-head">
+          <span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></span>
+          <h3 data-en="100 beats & offline Vosk">100 битов и офлайн-голос</h3>
+        </div>
+        <p data-en="100 instrumental beats are grouped across five difficulty tiers. Built-in Vosk speech recognition runs locally on Windows for both Russian and English with no internet required.">Сто инструментальных битов разбиты по пяти тирам сложности. Встроенный Vosk распознаёт русскую и английскую речь прямо на ПК — без интернета и задержек облака.</p>
+        <p class="card-sub" data-en="Slimes rap using chops of their own SR2 voice clips and drop casual world phrases as you walk by. Hit F8 to calibrate mic latency or switch on mic-free Simulation mode for testing.">Слаймы читают нарезкой собственных голосовых сэмплов SR2 и перебрасываются фразочками, когда проходишь мимо. В меню F8 есть калибровка задержки и режим симуляции без микрофона.</p>
+      </article>
+
+      <article class="card accent-gold">
+        <div class="card-head">
+          <span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span>
+          <h3 data-en="Rhythm or AI Judge">Судьи на выбор</h3>
+        </div>
+        <p data-en="Rhythm-only mode works out of the box with no API keys: land the target rhyme words on beat to push the thermometer from +30° down to −273° Absolute Zero.">Офлайн-режим «Только ритм» работает сразу без ключей: попадай в целевые слова на долю и опускай термометр от +30° до абсолютного нуля −273°.</p>
+        <p class="card-sub" data-en="For punchline and rhyme scoring, connect Gemini, Groq (Whisper + LLM), or any OpenAI-compatible endpoint including local Ollama and LM Studio. HTTP/SOCKS5 proxies are supported.">Для оценки текста и панчлайнов подключаются Gemini, Groq (Whisper + LLM) или любой OpenAI-совместимый API, включая локальные Ollama и LM Studio. Поддерживаются HTTP и SOCKS5 прокси.</p>
+      </article>
+    </div>
+
+    <div class="tiers" aria-label="Тиры сложности" data-label="Difficulty tiers">
+      <div class="tier-pill"><span class="t-num">T1</span><strong data-en="Small Fry">Мелочь</strong><span data-en="Pink, Cotton, Tabby · 1×4 · 5 wins">Розовый, Хлопок, Табби · 1×4 · 5 побед</span></div>
+      <div class="tier-pill"><span class="t-num">T2</span><strong data-en="Rookie">Шпана</strong><span data-en="Rock, Honey, Largos · 1×6 · 3 wins">Каменный, Медовый, ларго · 1×6 · 3 победы</span></div>
+      <div class="tier-pill"><span class="t-num">T3</span><strong data-en="Mid-Tier">Середняк</strong><span data-en="Boom, Crystal, Hunter · 2×6 · 3 wins">Бум, Кристалл, Охотник · 2×6 · 3 победы</span></div>
+      <div class="tier-pill"><span class="t-num">T4</span><strong data-en="Heavy">Серьёзный</strong><span data-en="Saber, Dervish, Gold · 2×8 · 3 wins">Саблезубый, Дервиш, Золотой · 2×8 · 3 победы</span></div>
+      <div class="tier-pill tier-boss"><span class="t-num">T5</span><strong data-en="Boss">Босс</strong><span data-en="Tarr & Gordo · 3×8 · roast or burst">Тарр и Гордо · 3×8 · уничтожить или лопнуть</span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27C180 80 402 5 654 34S1025 94 1440 11V78H0Z"/></svg>
+</section>
+
+<section id="install" class="cream">
+  <div class="wrap install-grid">
+    <div>
+      <div data-en="Slime Rancher 2 • Windows" class="eyebrow">Slime Rancher 2 • Windows</div>
+      <h2 data-en="Installation">Установка</h2>
+      <p data-en="Built for Slime Rancher 2 v1.3.0 with MelonLoader 0.7+. CottonLibrary is not required. Vosk RU/EN models and all 100 beats are packed in the release archive.">Для Slime Rancher 2 версии 1.3.0 и MelonLoader 0.7+. CottonLibrary не нужен. Модели Vosk (RU/EN) и все 100 битов уже лежат в релизном архиве.</p>
+      <a href="https://github.com/slitvin12/FreestyleBattle-SR2/releases/latest" class="btn download"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download v1.0.0">Скачать v1.0.0</span></a>
+      <div class="more">Windows x64 <b>·</b> <a data-en="All releases" href="https://github.com/slitvin12/FreestyleBattle-SR2/releases">Все релизы</a> <b>·</b> <a data-en="Manual" href="https://github.com/slitvin12/FreestyleBattle-SR2/blob/main/docs/MANUAL.md">Руководство</a></div>
+    </div>
+
+    <ol>
+      <li>
+        <strong data-en="Back up your saves">Сделай копию сохранений</strong>
+        <p data-en="Copy your Slime Rancher 2 saves before adding any new mod.">Скопируй сохранения Slime Rancher 2 перед установкой нового мода.</p>
+      </li>
+      <li>
+        <strong><span data-en="Install">Установи</span> <a href="https://github.com/LavaGang/MelonLoader/releases">MelonLoader 0.7+</a></strong>
+        <p><span data-en="Run the game once so MelonLoader creates">Запусти игру один раз, чтобы появились папки</span> <code>Mods</code> <span data-en="and">и</span> <code>UserData</code><span data-en=", then close it.">, затем закрой игру.</span></p>
+      </li>
+      <li>
+        <strong data-en="Extract the archive into the game folder">Распакуй архив в папку игры</strong>
+        <p><code>Mods\FreestyleBattle.dll</code> <span data-en="and">и папка</span> <code>UserData\FreestyleBattle\</code> <span data-en="(beats, sounds, Vosk, NVorbis) should sit inside your Slime Rancher 2 directory.">(биты, звуки, Vosk, NVorbis) должны оказаться в корне Slime Rancher 2.</span></p>
+      </li>
+      <li>
+        <strong data-en="Launch the game and open F8">Запусти игру и открой F8</strong>
+        <p><span data-en="Pick your rapper alias, test your mic, and press">Выбери псевдоним, проверь микрофон и нажми</span> <code>F8</code> <span data-en="(settings),">для настроек,</span> <code>J</code> <span data-en="(battle history), or">для планшета разбора или</span> <code>B</code> <span data-en="to challenge a slime.">для вызова слайма вручную.</span></p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wrap faq">
+    <h2 data-en="Frequently asked questions">Частые вопросы</h2>
+    <details>
+      <summary data-en="Do I need an AI API key to play?">Нужен ли ключ ИИ, чтобы играть?</summary>
+      <p data-en="No. The default Rhythm-only judge runs 100% offline using local Vosk speech recognition. You can add a Gemini, Groq, or local Ollama/LM Studio endpoint in F8 whenever you want punchline scoring.">Нет. Базовый режим «Только ритм» полностью работает офлайн через локальный Vosk. Ключи Gemini, Groq или локальный сервер Ollama / LM Studio можно подключить позже в меню F8.</p>
+    </details>
+    <details>
+      <summary data-en="Will this break my ranch corrals?">Сломает ли мод мои загоны на ранчо?</summary>
+      <p data-en="No. Any slime expelled from your own vacpack is automatically marked unlocked, and defeating a species enough times makes all slimes of that kind surrender to your vacpack immediately.">Нет. Слаймы, выпущенные из твоего собственного вакпака, сразу разблокированы для повторного захвата, а после серии побед весь вид сдаётся без боя.</p>
+    </details>
+    <details>
+      <summary data-en="How does language switching work?">Как работает переключение языка?</summary>
+      <p data-en="Language defaults to Auto and follows Slime Rancher 2's active locale live, loading the matching Russian or English Vosk model automatically. You can also force RU or EN in F8.">По умолчанию стоит режим «Авто» — мод сам считывает язык Slime Rancher 2 и подгружает русскую или английскую модель Vosk. При желании язык можно закрепить вручную в F8.</p>
+    </details>
+    <details>
+      <summary data-en="Is it safe to uninstall the mod?">Безопасно ли удалять мод?</summary>
+      <p data-en="Yes. Battle progress and history are stored separately in UserData\FreestyleBattle\saves\ and never modify Slime Rancher 2's own save format.">Да. Прогресс баттлов и история хранятся отдельно в <code>UserData\FreestyleBattle\saves\</code> и не меняют формат сохранений самой игры.</p>
+    </details>
+
+    <div class="help-links">
+      <a href="https://github.com/slitvin12/FreestyleBattle-SR2/blob/main/docs/MANUAL.md"><span data-en="Full manual (RU)">Полное руководство</span> <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+      <a href="https://github.com/slitvin12/FreestyleBattle-SR2/issues"><span data-en="Report an issue">Сообщить об ошибке</span> <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="creator" href="https://github.com/slitvin12"><img width="42" height="42" src="media/favicon.png" alt="">slitvin12</a>
+    <p data-en="Unofficial fan mod. Slime Rancher © Monomi Park. Inspired by the original Freestyle Battle mod for Minecraft.">Неофициальный фанатский мод. Slime Rancher © Monomi Park. Вдохновлено оригинальным модом Freestyle Battle для Minecraft.</p>
+    <a class="top" href="#home" aria-label="Наверх" data-label="Back to top"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
+  </div>
+</footer>
+
+<dialog id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-bar">
+    <h2 id="lb-title">Freestyle Battle</h2>
+    <button type="button" aria-label="Закрыть" data-label="Close" id="lb-close" autofocus><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <img id="lb-img" src="media/battle-mob.webp" width="1600" height="900" alt="">
+</dialog>
+</body>
+</html>
